@@ -97,4 +97,8 @@ int buscaLargura_Grafo(Grafo* gr, int ini, int* ordem, int* dist, int* ant);
    A recursao inverte a ordem, como faria uma pilha. */
 void imprimeCaminho(int* ant, int v);
 
+
+//Declaração de Dijkstra
+int dijkstra(Grafo* gr, int ini, int* dist, int* ant);
+
 #endif /* GRAFO_H */

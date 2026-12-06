@@ -295,3 +295,46 @@ void imprimeCaminho(int* ant, int v) {
     }
     printf("%d", v);
 }
+
+
+//Implementação do problema de Dijkstra
+
+int dijkstra(Grafo* gr, int ini, int* dist, int* ant){
+    int *visitado, *vizinho_mais_proximo;
+    int inicio = 0, final = 0, cont = 0, u, i, w, v;
+
+    if (gr == NULL || ini < 0 || ini >= gr->nro_vert)
+        return -1;
+    visitado = (int*) calloc(gr->nro_vert, sizeof(int));
+    vizinho_mais_proximo = (int*) calloc(gr->nro_vert, sizeof(int));
+    if (visitado == NULL || vizinho_mais_proximo == NULL) {
+        free(vizinho_mais_proximo);
+        free(visitado);
+        return -1;
+    }
+    for (v = 0; v < gr->nro_vert; v++) {
+        dist[v] = -1;                             /* -1 representa infinito */
+        ant[v] = -1;
+    }
+
+    visitado[ini] = 1;
+    dist[ini] = 0;
+    u = ini;
+    int menor_distancia;
+    vizinho_mais_proximo[u] = 100000;
+
+    while(1){
+        for(i = 0; i < gr->grau[u]; i++){
+            w = gr->arestas[u][i];
+            gr->pesos[u][i];
+            menor_distancia = dist[u] + gr->pesos[u][i];
+
+            if(dist[w] == -1 || menor_distancia < dist[w]){
+                dist[w] = menor_distancia;
+                ant[w] = u;
+            }
+        }
+        
+    }
+    return 1;
+} 
