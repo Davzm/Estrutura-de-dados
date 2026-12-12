@@ -99,6 +99,6 @@ void imprimeCaminho(int* ant, int v);
 
 
 //Declaração de Dijkstra
-int dijkstra(Grafo* gr, int ini, int* dist, int* ant);
+int dijkstra(Grafo* gr, int ini, float* dist, int* ant);
 
 #endif /* GRAFO_H */

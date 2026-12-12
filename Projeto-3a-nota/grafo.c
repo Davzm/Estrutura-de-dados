@@ -299,34 +299,32 @@ void imprimeCaminho(int* ant, int v) {
 
 //Implementação do problema de Dijkstra
 
-int dijkstra(Grafo* gr, int ini, int* dist, int* ant){
-    int *visitado, *vizinho_mais_proximo;
-    int inicio = 0, final = 0, cont = 0, u, i, w, v;
+int dijkstra(Grafo* gr, int ini, float* dist, int* ant){
+    int *visitado;
+    int u, i, w, v;
 
     if (gr == NULL || ini < 0 || ini >= gr->nro_vert)
         return -1;
     visitado = (int*) calloc(gr->nro_vert, sizeof(int));
-    vizinho_mais_proximo = (int*) calloc(gr->nro_vert, sizeof(int));
-    if (visitado == NULL || vizinho_mais_proximo == NULL) {
-        free(vizinho_mais_proximo);
+    if (visitado == NULL) {
         free(visitado);
         return -1;
     }
     for (v = 0; v < gr->nro_vert; v++) {
-        dist[v] = -1;                             /* -1 representa infinito */
+        dist[v] = -1;                             // -1 representa infinito //
         ant[v] = -1;
     }
 
     visitado[ini] = 1;
     dist[ini] = 0;
     u = ini;
-    int menor_distancia;
-    vizinho_mais_proximo[u] = 100000;
+    float menor_distancia;
 
     while(1){
         for(i = 0; i < gr->grau[u]; i++){
             w = gr->arestas[u][i];
-            gr->pesos[u][i];
+
+            //printf("w = %d\n", w);
             menor_distancia = dist[u] + gr->pesos[u][i];
 
             if(dist[w] == -1 || menor_distancia < dist[w]){
@@ -334,7 +332,30 @@ int dijkstra(Grafo* gr, int ini, int* dist, int* ant){
                 ant[w] = u;
             }
         }
+
+        int proximo = -1;
+        for(v = 0; v < gr->nro_vert; v++){
+            if(dist[v] != -1 && visitado[v] == 0){
+                proximo = v;
+                break;
+            }
+        }
+
+        for(v = 0; v < gr->nro_vert; v++){
+            if(dist[v] != -1 && visitado[v] == 0){
+                if(dist[v] < dist[proximo]){
+                    proximo = v;
+                }
+            }
+        }
+
+        if(proximo == -1)break;
+
+        u = proximo;
+        visitado[u] = 1;
+        
         
     }
+    free(visitado);
     return 1;
 } 
